@@ -1,0 +1,449 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도쿄 가족 여행 플래너 (4/30 ~ 5/8)</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
+
+    <!-- Header -->
+    <header class="bg-indigo-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-plane-departure"></i> 도쿄 가족 여행 (8박 9일)
+                </h1>
+                <p class="text-xs text-indigo-200 mt-1">부부 + 9살 아들 | 빌라 폰테인 그랜드 도쿄 아리아케</p>
+            </div>
+            <!-- Navigation Tabs -->
+            <div class="flex bg-indigo-700 p-1 rounded-lg mt-3 sm:mt-0 space-x-1">
+                <button onclick="switchTab('itinerary')" id="btn-itinerary" class="px-4 py-1.5 rounded-md text-sm font-medium bg-white text-indigo-600 shadow transition">
+                    <i class="fa-solid fa-calendar-days mr-1"></i> 여행계획
+                </button>
+                <button onclick="switchTab('checklist')" id="btn-checklist" class="px-4 py-1.5 rounded-md text-sm font-medium text-indigo-100 hover:bg-indigo-600 transition">
+                    <i class="fa-solid fa-list-check mr-1"></i> 체크리스트
+                </button>
+                <button onclick="switchTab('budget')" id="btn-budget" class="px-4 py-1.5 rounded-md text-sm font-medium text-indigo-100 hover:bg-indigo-600 transition">
+                    <i class="fa-solid fa-won-sign mr-1"></i> 예산
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- TAB 1: ITINERARY -->
+        <section id="tab-itinerary" class="space-y-6">
+            <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg text-sm text-amber-800">
+                <p class="font-bold mb-1"><i class="fa-solid fa-circle-info mr-1"></i> 안내 사항</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li>조식과 석식은 숙소(빌라 폰테인 그랜드 도쿄 아리아케)에서 해결합니다.</li>
+                    <li>5월 4일 소도시 벚꽃 여행 외에는 모두 편리한 대중교통을 이용합니다.</li>
+                    <li>각 장소의 '구글 맵' 버튼을 누르면 위치를 바로 확인할 수 있습니다.</li>
+                </ul>
+            </div>
+
+            <!-- Day Selector -->
+            <div class="flex overflow-x-auto pb-2 space-x-2 scrollbar-none">
+                <button onclick="selectDay(1)" class="day-btn px-4 py-2 rounded-xl text-sm font-semibold shrink-0 bg-indigo-600 text-white shadow" data-day="1">4/30(수) 입국</button>
+                <button onclick="selectDay(2)" class="day-btn px-4 py-2 rounded-xl text-sm font-semibold shrink-0 bg-white text-slate-600 border border-slate-200" data-day="2">5/1(목) 디즈니</button>
+                <button onclick="selectDay(3)" class="day-btn px-4 py-2 rounded-xl text-sm font-semibold shrink-0 bg-white text-slate-600 border border-slate-200" data-day="3">5/2(금) 오다이바</button>
+                <button onclick="selectDay(4)" class="day-btn px-4 py-2 rounded-xl text-sm font-semibold shrink-0 bg-white text-slate-600 border border-slate-200" data-day="4">5/3(토) 시부야·긴자</button>
+                <button onclick="selectDay(5)" class="day-btn px-4 py-2 rounded-xl text-sm font-semibold shrink-0 bg-white text-slate-600 border border-slate-200" data-day="5">5/4(일) 렌터카여행</button>
+                <button onclick="selectDay(6)" class="day-btn px-4 py-2 rounded-xl text-sm font-semibold shrink-0 bg-white text-slate-600 border border-slate-200" data-day="6">5/5(월) 아사쿠사</button>
+                <button onclick="selectDay(7)" class="day-btn px-4 py-2 rounded-xl text-sm font-semibold shrink-0 bg-white text-slate-600 border border-slate-200" data-day="7">5/6(화) 신주쿠·우에노</button>
+                <button onclick="selectDay(8)" class="day-btn px-4 py-2 rounded-xl text-sm font-semibold shrink-0 bg-white text-slate-600 border border-slate-200" data-day="8">5/7(수) 팀랩·도쿄역</button>
+                <button onclick="selectDay(9)" class="day-btn px-4 py-2 rounded-xl text-sm font-semibold shrink-0 bg-white text-slate-600 border border-slate-200" data-day="9">5/8(목) 출국</button>
+            </div>
+
+            <!-- Day Content Box -->
+            <div id="day-content" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <!-- Dynamically populated via JS -->
+            </div>
+        </section>
+
+        <!-- TAB 2: CHECKLIST -->
+        <section id="tab-checklist" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-list-check text-indigo-600 mr-2"></i> 여행 준비물 체크리스트</h2>
+                    <button onclick="resetChecklist()" class="text-xs text-slate-500 hover:text-indigo-600 underline">초기화</button>
+                </div>
+                
+                <div class="space-y-6" id="checklist-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: BUDGET -->
+        <section id="tab-budget" class="hidden space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs text-slate-500 font-medium">총 예상 예산</p>
+                    <p class="text-2xl font-bold text-slate-800 mt-1" id="total-budget">₩ 3,500,000</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs text-slate-500 font-medium">지출한 금액</p>
+                    <p class="text-2xl font-bold text-indigo-600 mt-1" id="total-spent">₩ 0</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs text-slate-500 font-medium">남은 예산</p>
+                    <p class="text-2xl font-bold text-emerald-600 mt-1" id="total-left">₩ 3,500,000</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-slate-800">예산 항목 관리</h3>
+                    <button onclick="openBudgetModal()" class="bg-indigo-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-indigo-700 transition">
+                        <i class="fa-solid fa-plus mr-1"></i> 항목 추가
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="border-b border-slate-200 text-slate-400">
+                            <tr>
+                                <th class="pb-3 font-medium">항목</th>
+                                <th class="pb-3 font-medium">카테고리</th>
+                                <th class="pb-3 font-medium text-right">금액 (원)</th>
+                                <th class="pb-3 font-medium text-right">관리</th>
+                            </tr>
+                        </thead>
+                        <tbody id="budget-table-body" class="divide-y divide-slate-100">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Budget Add Modal -->
+    <div id="budget-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
+            <h3 class="font-bold text-lg text-slate-800">새 지출 항목 추가</h3>
+            <div>
+                <label class="block text-xs font-medium text-slate-500 mb-1">항목 이름</label>
+                <input type="text" id="b-name" class="w-full border border-slate-200 rounded-lg p-2 text-sm focus:outline-indigo-600" placeholder="예: 디즈니랜드 입장료">
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-slate-500 mb-1">카테고리</label>
+                <select id="b-category" class="w-full border border-slate-200 rounded-lg p-2 text-sm focus:outline-indigo-600">
+                    <option value="교통">교통</option>
+                    <option value="식비/간식">식비/간식</option>
+                    <option value="입장료/액티비티">입장료/액티비티</option>
+                    <option value="쇼핑/기타">쇼핑/기타</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-slate-500 mb-1">금액 (원)</label>
+                <input type="number" id="b-amount" class="w-full border border-slate-200 rounded-lg p-2 text-sm focus:outline-indigo-600" placeholder="예: 150000">
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="closeBudgetModal()" class="px-4 py-2 rounded-lg text-sm text-slate-600 hover:bg-slate-100">취소</button>
+                <button onclick="addBudgetItem()" class="px-4 py-2 rounded-lg text-sm bg-indigo-600 text-white font-semibold hover:bg-indigo-700">추가</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-6 text-center text-xs text-slate-400">
+        <p>도쿄 가족 여행 플래너 &copy; 2026. 행복한 여행 되세요!</p>
+    </footer>
+
+    <!-- App Logic -->
+    <script>
+        // Data Store for Itinerary
+        const itineraryData = {
+            1: {
+                title: "4월 30일 (수) : 도쿄 입국 및 호텔 체크인",
+                schedule: [
+                    { time: "11:20", title: "나리타 공항 도착", desc: "입국 심사 및 수하물 수령 후 나리타 익스프레스(N'EX) 또는 리무진 버스 탑승 준비", map: "https://maps.google.com/?q=Narita+Airport" },
+                    { time: "13:00", title: "점심 식사 추천: 도쿄역 가이센동 (쓰루바미)", desc: "도쿄역 지하상가(도쿄역 캐릭터 스트리트 구경 겸)에서 가벼운 해산물 덮밥이나 라멘 추천", map: "https://maps.google.com/?q=Tokyo+Station" },
+                    { time: "15:00", title: "호텔 체크인", desc: "'빌라 폰테인 그랜드 도쿄 아리아케' 이동 및 휴식, 짐 정리", map: "https://maps.google.com/?q=Hotel+Villa+Fontaine+Grand+Tokyo-Ariake" },
+                    { time: "18:00", title: "호텔 석식 및 휴식", desc: "긴 비행과 이동으로 지친 가족들을 위해 호텔 내에서 편안한 저녁 식사 후 취침", map: "https://maps.google.com/?q=Hotel+Villa+Fontaine+Grand+Tokyo-Ariake" }
+                ]
+            },
+            2: {
+                title: "5월 1일 (목) : 도쿄 디즈니랜드 정복",
+                schedule: [
+                    { time: "08:30", title: "호텔 조식 후 출발", desc: "아리아케 역에서 유리카모메 및 게이요선 환승하여 디즈니랜드로 이동 (9살 아이와 함께하는 설레는 하루)", map: "https://maps.google.com/?q=Hotel+Villa+Fontaine+Grand+Tokyo-Ariake" },
+                    { time: "10:00 - 17:00", title: "도쿄 디즈니랜드 어트랙션 및 퍼레이드", desc: "판타지랜드, 투모로우랜드 등 아이가 좋아하는 놀이기구와 낮 퍼레이드 관람", map: "https://maps.google.com/?q=Tokyo+Disneyland" },
+                    { time: "12:30", title: "점심 식사 추천: 디즈니랜드 내 '이스트사이드 카페' 또는 '헝그리 베어 레스토랑'", desc: "카레 또는 파스타 등 아이가 좋아하는 메뉴를 테마파크 내부에서 간편하게 즐기기", map: "https://maps.google.com/?q=Tokyo+Disneyland" },
+                    { time: "19:00", title: "야간 퍼레이드 및 폐장까지 즐기기", desc: "화려한 일루미네이션 퍼레이드 관람 후 호텔 복귀", map: "https://maps.google.com/?q=Tokyo+Disneyland" },
+                    { time: "21:30", title: "호텔 석식", desc: "늦은 시간 귀가 후 호텔에서 따뜻한 석식 및 휴식", map: "https://maps.google.com/?q=Hotel+Villa+Fontaine+Grand+Tokyo-Ariake" }
+                ]
+            },
+            3: {
+                title: "5월 2일 (금) : 오다이바 과학관 및 쇼핑",
+                schedule: [
+                    { time: "09:30", title: "호텔 조식 후 여유로운 출발", desc: "숙소 인근 오다이바 지역 탐방 (도보 또는 유리카모메 이용)", map: "https://maps.google.com/?q=Hotel+Villa+Fontaine+Grand+Tokyo-Ariake" },
+                    { time: "10:30", title: "일본 과학 미래관 (Miraikan)", desc: "9살 초등학생 아이가 직접 만지고 체험할 수 있는 로봇, 우주 과학 전시관 관람", map: "https://maps.google.com/?q=Miraikan+Tokyo" },
+                    { time: "13:00", title: "점심 식사 추천: 아쿠아시티 오다이바 푸드코트 또는 아인슈타인 카페", desc: "다채로운 메뉴 중 선택하기 좋고 레인보우 브릿지 경치가 보이는 곳", map: "https://maps.google.com/?q=Aqua+City+Odaiba" },
+                    { time: "15:00", title: "다이버시티 도쿄 프론트 (실물 대형 건담)", desc: "거대 유니콘 건담 관람 및 쇼핑몰 구경", map: "https://maps.google.com/?q=DiverCity+Tokyo+Plaza" },
+                    { time: "18:30", title: "호텔 복귀 및 석식", desc: "아리아케 숙소로 돌아와 편안한 석식", map: "https://maps.google.com/?q=Hotel+Villa+Fontaine+Grand+Tokyo-Ariake" }
+                ]
+            },
+            4: {
+                title: "5월 3일 (토) : 시부야 스크램블 & 긴자 산책",
+                schedule: [
+                    { time: "09:30", title: "지하철로 시부야 이동", desc: "아리아케역 -> 린카이선 환승 -> 시부야역 도착", map: "https://maps.google.com/?q=Shibuya+Station" },
+                    { time: "10:30", title: "시부야 스크램블 교차로 & 시부야 스카이 (전망대)", desc: "도쿄 전경을 한눈에 담을 수 있는 옥상 전망대 (사전 예약 필수)", map: "https://maps.google.com/?q=Shibuya+Sky" },
+                    { time: "12:30", title: "점심 식사 추천: 시부야 '모토무라 규카츠'", desc: "바삭하게 튀겨 미니 화로에 직접 구워 먹는 부드러운 규카츠 (아이도 좋아함)", map: "https://maps.google.com/?q=Gyukatsu+Motomura+Shibuya" },
+                    { time: "15:00", title: "긴자 명품 거리 및 하쿠요칸(문방구/장난감 구경)", desc: "긴자의 화려한 거리 산책 및 대형 장난감/문구점 탐방", map: "https://maps.google.com/q?=Ginza+Tokyo" },
+                    { time: "18:30", title: "호텔 복귀 및 석식", desc: "지하철 이동 후 호텔 석식", map: "https://maps.google.com/?q=Hotel+Villa+Fontaine+Grand+Tokyo-Ariake" }
+                ]
+            },
+            5: {
+                title: "5월 4일 (일) : 렌터카로 떠나는 근교 소도시 벚꽃 여행",
+                schedule: [
+                    { time: "08:00", title: "렌터카 픽업 후 출발", desc: "도쿄 시내 렌터카 대여소에서 차량 인수 후 고속도로를 통해 근교(예: 치치부 또는 하코네 방면)로 이동", map: "https://maps.google.com/?q=Tokyo+Car+Rental" },
+                    { time: "10:30", title: "늦깎이 벚꽃 명소 산책", desc: "도쿄보다 조금 늦게 만개하는 인근 소도시의 아름다운 벚꽃 길 드라이브 및 산책", map: "https://maps.google.com/?q=Chichibu+Saitama" },
+                    { time: "13:00", title: "점심 식사 추천: 현지 전통 소바 맛집 (치치부 수타 소바)", desc: "소도시 골목의 아기자기한 식당에서 즐기는 정통 수타 소바와 튀김", map: "https://maps.google.com/?q=Chichibu+Soba" },
+                    { time: "15:30", title: "자연 경관 감상 및 귀경길", desc: "아이와 함께 자연을 느끼며 드라이브 후 도쿄 시내로 복귀 및 렌터카 반납", map: "https://maps.google.com/?q=Tokyo+Station" },
+                    { time: "19:00", title: "호텔 석식 및 휴식", desc: "장거리 운전 피로를 풀며 호텔에서 편안한 저녁", map: "https://maps.google.com/?q=Hotel+Villa+Fontaine+Grand+Tokyo-Ariake" }
+                ]
+            },
+            6: {
+                title: "5월 5일 (월) : 아사쿠사 & 우에노 동물원 (어린이날)",
+                schedule: [
+                    { time: "09:30", title: "대중교통으로 아사쿠사 이동", desc: "지하철 이동 후 센소지 방문", map: "https://maps.google.com/?q=Senso-ji+Asakusa" },
+                    { time: "11:00", title: "센소지 및 나카미세 거리", desc: "전통 거리 구경과 아기자기한 기념품 구경", map: "https://maps.google.com/?q=Nakamise-dori+Street" },
+                    { time: "12:30", title: "점심 식사 추천: 우에노 근처 '아메요코 시장 텐동'", desc: "바삭한 튀김이 가득 올라간 현지 로컬 텐동 전문점", map: "https://maps.google.com/?q=Ameyoko+Shopping+District" },
+                    { time: "14:00", title: "우에노 동물원 (어린이날 특별 방문)", desc: "판다와 다양한 동물들을 만나볼 수 있는 도쿄 대표 동물원", map: "https://maps.google.com/?q=Ueno+Zoo" },
+                    { time: "18:30", title: "호텔 복귀 및 석식", desc: "지하철 이용 호텔 복귀 및 저녁 식사", map: "https://maps.google.com/?q=Hotel+Villa+Fontaine+Grand+Tokyo-Ariake" }
+                ]
+            },
+            7: {
+                title: "5월 6일 (화) : 신주쿠 교엔 & 애니메이션 스팟",
+                schedule: [
+                    { time: "09:30", title: "신주쿠 이동", desc: "오에도선 또는 지하철 타고 신주쿠로 이동", map: "https://maps.google.com/?q=Shinjuku+Station" },
+                    { time: "10:30", title: "신주쿠 교엔 산책", desc: "도심 속 넓고 푸른 자연공원에서 가족 산책 및 휴식", map: "https://maps.google.com/?q=Shinjuku+Gyoen+National+Garden" },
+                    { time: "12:30", title: "점심 식사 추천: 신주쿠 '이치란 라멘' 또는 규카츠", desc: "개인 좌석에서 즐기는 진한 돈코츠 라멘", map: "https://maps.google.com/?q=Ichiran+Shinjuku" },
+                    { time: "14:30", title: "아키하바라 전자상가 및 피규어 샵 구경", desc: "초등학생 아이가 가장 열광할 만한 로봇, 애니메이션, 장난감 매장 투어", map: "https://maps.google.com/?q=Akihabara+Electric+Town" },
+                    { time: "18:30", title: "호텔 복귀 및 석식", desc: "귀가 후 호텔 석식", map: "https://maps.google.com/?q=Hotel+Villa+Fontaine+Grand+Tokyo-Ariake" }
+                ]
+            },
+            8: {
+                title: "5월 7일 (수) : 팀랩 플래닛 & 도쿄역 마지막 쇼핑",
+                schedule: [
+                    { time: "09:30", title: "팀랩 플래닛 도쿄 (토요스)", desc: "숙소에서 아주 가까운 빛과 물의 몰입형 디지털 아트 전시관 관람 (사전 예약 필수)", map: "https://maps.google.com/?q=teamLab+Planets+TOKYO" },
+                    { time: "12:30", title: "점심 식사 추천: 토요스 시장 수산시장동 '초밥(스시)'", desc: "신선한 해산물과 장어, 초밥을 즐길 수 있는 맛집", map: "https://maps.google.com/?q=Toyosu+Market" },
+                    { time: "15:00", title: "도쿄역 캐릭터 스트리트 & 기념품 쇼핑", desc: "포켓몬 센터, 디즈니 스토어 등에서 가족 기념품 및 과자 쇼핑", map: "https://maps.google.com/?q=Tokyo+Station+Character+Street" },
+                    { time: "18:30", title: "호텔 복귀 및 짐 싸기", desc: "여행 마지막 날 짐 정돈 및 호텔 석식", map: "https://maps.google.com/?q=Hotel+Villa+Fontaine+Grand+Tokyo-Ariake" }
+                ]
+            },
+            9: {
+                title: "5월 8일 (목) : 공항 이동 및 출국",
+                schedule: [
+                    { time: "08:30", title: "호텔 조식 및 체크아웃", desc: "여유롭게 아침 식사 후 체크아웃 수속", map: "https://maps.google.com/?q=Hotel+Villa+Fontaine+Grand+Tokyo-Ariake" },
+                    { time: "09:30", title: "나리타 공항으로 이동", desc: "공항 리무진 버스 또는 도쿄역 경유 N'EX 탑승하여 나리타 공항 이동", map: "https://maps.google.com/?q=Narita+Airport" },
+                    { time: "11:00", title: "공항 도착 및 면세점 쇼핑", desc: "탑승수속 완료 후 남은 엔화 소비 및 도쿄 바나나 등 기념품 구입", map: "https://maps.google.com/?q=Narita+Airport" },
+                    { time: "12:30", title: "나리타 공항 출발 (귀국)", desc: "안전하게 한국으로 출발", map: "https://maps.google.com/?q=Narita+Airport" }
+                ]
+            }
+        };
+
+        // Checklist Data
+        let checklistData = JSON.parse(localStorage.getItem('tokyo_checklist')) || [
+            { category: "필수 서류 및 예약", items: [
+                { text: "여권 (유효기간 6개월 이상 확인)", checked: false },
+                { text: "비행기 항공권 e-티켓 인쇄", checked: false },
+                { text: "호텔 예약 확인증 (빌라 폰테인 아리아케)", checked: false },
+                { text: "디즈니랜드 및 팀랩 플래닛 사전 예약 바코드", checked: false },
+                { text: "여행자 보험 가입", checked: false }
+            ]},
+            { category: "결제 및 통신", items: [
+                { text: "엔화 현금 환전 (적당량)", checked: false },
+                { text: "해외 결제용 신용카드 / 트래블로그(월렛) 카드", checked: false },
+                { text: "유심(USIM) 혹은 이심(eSIM) 구매", checked: false },
+                { text: "교통카드 (Suica 또는 Pasmo 앱/카드 충전)", checked: false }
+            ]},
+            { category: "전자기기 및 의류", items: [
+                { text: "110V 돼지코(어댑터) 및 멀티탭", checked: false },
+                { text: "보조배터리 (기내 수하물 필수)", checked: false },
+                { text: "봄/초여름 날씨 대비 의류 (9살 아들 여벌 옷 포함)", checked: false },
+                { text: "편안한 운동화 (많이 걷는 일정)", checked: false },
+                { text: "상비약 (소화제, 감기약, 밴드 등)", checked: false }
+            ]}
+        ];
+
+        // Budget Data
+        let budgetData = JSON.parse(localStorage.getItem('tokyo_budget')) || [
+            { id: 1, name: "항공권 (3인 왕복)", category: "교통", amount: 1500000 },
+            { id: 2, name: "호텔 숙박 (8박)", category: "숙박", amount: 1400000 },
+            { id: 3, name: "디즈니랜드 입장료 (3인)", category: "입장료/액티비티", amount: 250000 },
+            { id: 4, name: "렌터카 대여 및 주유/통행료", category: "교통", amount: 150000 },
+            { id: 5, name: "현지 교통비 (대중교통)", category: "교통", amount: 100000 },
+            { id: 6, name: "용돈 및 기념품 쇼핑", category: "쇼핑/기타", amount: 100000 }
+        ];
+
+        // Tab Switching
+        function switchTab(tabName) {
+            document.getElementById('tab-itinerary').classList.add('hidden');
+            document.getElementById('tab-checklist').classList.add('hidden');
+            document.getElementById('tab-budget').classList.add('hidden');
+            
+            document.getElementById('btn-itinerary').className = "px-4 py-1.5 rounded-md text-sm font-medium text-indigo-100 hover:bg-indigo-600 transition";
+            document.getElementById('btn-checklist').className = "px-4 py-1.5 rounded-md text-sm font-medium text-indigo-100 hover:bg-indigo-600 transition";
+            document.getElementById('btn-budget').className = "px-4 py-1.5 rounded-md text-sm font-medium text-indigo-100 hover:bg-indigo-600 transition";
+
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            document.getElementById(`btn-${tabName}`).className = "px-4 py-1.5 rounded-md text-sm font-medium bg-white text-indigo-600 shadow transition";
+        }
+
+        // Itinerary Rendering
+        function selectDay(dayNum) {
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                if(btn.dataset.day == dayNum) {
+                    btn.className = "day-btn px-4 py-2 rounded-xl text-sm font-semibold shrink-0 bg-indigo-600 text-white shadow";
+                } else {
+                    btn.className = "day-btn px-4 py-2 rounded-xl text-sm font-semibold shrink-0 bg-white text-slate-600 border border-slate-200";
+                }
+            });
+
+            const data = itineraryData[dayNum];
+            let html = `<h2 class="text-lg font-bold text-slate-800 mb-6 pb-2 border-b border-slate-100">${data.title}</h2>`;
+            html += `<div class="space-y-6 relative before:absolute before:inset-0 before:left-3 before:w-0.5 before:bg-indigo-100">`;
+
+            data.schedule.forEach(item => {
+                html += `
+                    <div class="relative flex items-start space-x-4 pl-8">
+                        <div class="absolute left-1.5 -translate-x-1/2 w-3 h-3 rounded-full bg-indigo-600 border-2 border-white"></div>
+                        <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 w-full">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full w-fit">${item.time}</span>
+                                <a href="${item.map}" target="_blank" class="text-xs text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1 w-fit bg-white px-2 py-1 rounded border border-indigo-100 shadow-xs">
+                                    <i class="fa-solid fa-map-location-dot"></i> 구글 맵 보기
+                                </a>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-base mt-1">${item.title}</h3>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            document.getElementById('day-content').innerHTML = html;
+        }
+
+        // Checklist Logic
+        function renderChecklist() {
+            let container = document.getElementById('checklist-container');
+            let html = '';
+            checklistData.forEach((cat, cIdx) => {
+                html += `
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-700 mb-2">${cat.category}</h4>
+                        <div class="space-y-2">
+                `;
+                cat.items.forEach((item, iIdx) => {
+                    html += `
+                        <label class="flex items-center space-x-3 text-sm text-slate-600 cursor-pointer bg-slate-50 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-100 transition">
+                            <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleCheck(${cIdx}, ${iIdx})" class="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500">
+                            <span class="${item.checked ? 'line-through text-slate-400' : ''}">${item.text}</span>
+                        </label>
+                    `;
+                });
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+            localStorage.setItem('tokyo_checklist', JSON.stringify(checklistData));
+        }
+
+        function toggleCheck(cIdx, iIdx) {
+            checklistData[cIdx].items[iIdx].checked = !checklistData[cIdx].items[iIdx].checked;
+            renderChecklist();
+        }
+
+        function resetChecklist() {
+            checklistData.forEach(cat => cat.items.forEach(item => item.checked = false));
+            renderChecklist();
+        }
+
+        // Budget Logic
+        function renderBudget() {
+            let tbody = document.getElementById('budget-table-body');
+            let html = '';
+            let totalSpent = 0;
+
+            budgetData.forEach(item => {
+                totalSpent += Number(item.amount);
+                html += `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-3 font-medium text-slate-800">${item.name}</td>
+                        <td class="py-3"><span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${item.category}</span></td>
+                        <td class="py-3 text-right font-semibold text-slate-700">₩ ${Number(item.amount).toLocaleString()}</td>
+                        <td class="py-3 text-right">
+                            <button onclick="deleteBudgetItem(${item.id})" class="text-rose-500 hover:text-rose-700 text-xs px-2 py-1"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+
+            const totalBudget = 3500000;
+            const leftBudget = totalBudget - totalSpent;
+
+            document.getElementById('total-budget').innerText = `₩ ${totalBudget.toLocaleString()}`;
+            document.getElementById('total-spent').innerText = `₩ ${totalSpent.toLocaleString()}`;
+            document.getElementById('total-left').innerText = `₩ ${leftBudget.toLocaleString()}`;
+            
+            localStorage.setItem('tokyo_budget', JSON.stringify(budgetData));
+        }
+
+        function openBudgetModal() {
+            document.getElementById('budget-modal').classList.remove('hidden');
+            document.getElementById('budget-modal').classList.add('flex');
+        }
+
+        function closeBudgetModal() {
+            document.getElementById('budget-modal').classList.remove('flex');
+            document.getElementById('budget-modal').classList.add('hidden');
+        }
+
+        function addBudgetItem() {
+            const name = document.getElementById('b-name').value;
+            const category = document.getElementById('b-category').value;
+            const amount = document.getElementById('b-amount').value;
+
+            if(!name || !amount) {
+                alert("항목 이름과 금액을 올바르게 입력해주세요.");
+                return;
+            }
+
+            budgetData.push({
+                id: Date.now(),
+                name: name,
+                category: category,
+                amount: Number(amount)
+            });
+
+            document.getElementById('b-name').value = '';
+            document.getElementById('b-amount').value = '';
+            closeBudgetModal();
+            renderBudget();
+        }
+
+        function deleteBudgetItem(id) {
+            budgetData = budgetData.filter(item => item.id !== id);
+            renderBudget();
+        }
+
+        // Initialize App
+        window.onload = function() {
+            selectDay(1);
+            renderChecklist();
+            renderBudget();
+        };
+    </script>
+</body>
+</html>
+```
